@@ -5,7 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: scripts/check.sh
+      - name: Only commands, manifests, the icon and docs (instructions and the engine come from the connector)
+        run: |
+          set -e
+          for c in commands/*.md; do head -5 "$c" | grep -q '^description:' || { echo "$c: missing description"; exit 1; }; done
+          ! grep -l 'CLAUDE_PLUGIN_ROOT' commands/*.md
+          python3 -c "import json; m=json.load(open('.mcp.json'))['mcpServers']['taxman']; assert m['url']=='https://taxman.agentman.ai/mcp'"
+          bad=$(git ls-files | grep -v -E '^(commands/[a-z-]+\.md|\.claude-plugin/(plugin|marketplace)\.json|\.claude-plugin/icon\.png|\.mcp\.json|\.github/workflows/validate\.yml|README\.md|PRIVACY\.md|DISCLAIMER\.md|LICENSE|NOTICE|TRADEMARKS\.md)$' || true)
+          [ -z "$bad" ] || { echo "not allowed in the plugin: $bad"; exit 1; }
+          python3 -c "import json; p=json.load(open('.claude-plugin/plugin.json')); m=json.load(open('.claude-plugin/marketplace.json')); e=m['plugins'][0]; assert e['source']=='./' and e['version']==p['version']==m['metadata']['version']"
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - run: npm install -g @anthropic-ai/claude-code && claude plugin validate .

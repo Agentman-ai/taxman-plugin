@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Taxman by Agentman: do your 2025 federal Form 1040 in Claude, filled on the official IRS PDFs. Slash commands plus the Taxman connector, which serves the current instructions and names the engine release, so the plugin never goes out of date.",
   "author": {
-    "name": "Agentman",
+    "name": "Chain of Agents, Inc.",
     "url": "https://agentman.ai"
   },
   "homepage": "https://taxman.agentman.ai/",

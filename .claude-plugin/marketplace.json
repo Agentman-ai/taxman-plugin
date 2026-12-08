@@ -15,7 +15,7 @@
       "description": "Do your 2025 federal Form 1040 in Claude: slash commands plus the Taxman connector, which serves the current instructions and engine. Benchmarked against IRS test returns, PolicyEngine and TurboTax.",
       "version": "1.0.0",
       "author": {
-        "name": "Agentman",
+        "name": "Chain of Agents, Inc.",
         "url": "https://agentman.ai"
       },
       "homepage": "https://taxman.agentman.ai/",
