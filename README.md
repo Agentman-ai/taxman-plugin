@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" width="96" alt="Taxman">
+
 # Taxman by Agentman: plugin for Claude
 
 Do your 2025 U.S. federal Form 1040 in Claude, filled on the official IRS PDFs for print-and-mail filing. Free and open source. Beta; not tax advice. Read [DISCLAIMER.md](DISCLAIMER.md).
@@ -15,9 +17,9 @@ So installing or updating this plugin never leaves you on old tax rules. The ski
 
 **Claude Code:**
 ```
-/plugin marketplace add Agentman-ai/taxman-plugin
-/plugin install taxman
+/plugin install taxman --marketplace Agentman-ai/taxman-plugin
 ```
+On older Claude Code versions, add the marketplace first: `/plugin marketplace add Agentman-ai/taxman-plugin`, then `/plugin install taxman`.
 
 ## Commands
 

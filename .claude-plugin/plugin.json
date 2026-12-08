@@ -18,5 +18,6 @@
   ],
   "documentationUrl": "https://taxman.agentman.ai/",
   "supportUrl": "https://github.com/Agentman-ai/taxman-plugin/issues",
-  "privacyPolicyUrl": "https://github.com/Agentman-ai/taxman-plugin/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Agentman-ai/taxman-plugin/blob/main/PRIVACY.md",
+  "icon": ".claude-plugin/icon.png"
 }
