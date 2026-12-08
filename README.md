@@ -31,6 +31,15 @@ On older Claude Code versions, add the marketplace first: `/plugin marketplace a
 | `/taxman:review` | Checks the prepared return before you file: open questions, figures traced to your documents, the filled PDFs read back |
 | `/taxman:try-irs` | Runs IRS e-file test scenario 8, 12 or 13 and compares every line |
 
+## What runs where
+
+| Part | Where it runs | What it sends |
+|---|---|---|
+| **This plugin** | Five slash commands and a connector entry. No code, scripts or hooks | Nothing |
+| **Taxman connector** (`taxman.agentman.ai/mcp`) | Agentman's server | Serves Taxman's instructions and release information. Its tools accept only a tax year and a form name, never personal or financial data |
+| **Taxman engine** | The user's own Claude code sandbox | Open-source Python from [Agentman-ai/taxman](https://github.com/Agentman-ai/taxman), installed with `pip` at the release the connector names, and **only after the user approves** ("OK to install?"). It computes the return and fills the IRS PDFs locally and sends nothing to Agentman. Before preparing a return, Claude checks the installed version and runs `taxman verify` against 133 benchmark returns |
+| **Your documents and answers** | Your Claude conversation and sandbox | Claude reads what you share and writes `facts.json` and the filled PDFs in the sandbox. None of it leaves your session for Agentman |
+
 ## Privacy
 
 Everything you share stays in your Claude conversation and its code sandbox. See [PRIVACY.md](PRIVACY.md).
