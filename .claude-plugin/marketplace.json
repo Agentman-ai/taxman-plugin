@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Taxman by Agentman: free, open-source U.S. federal tax return preparation in Claude.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "taxman",
       "source": "./",
       "description": "Prepare your federal tax return (Form 1040) in Claude, free and open source, for each tax year the Taxman connector serves. Claude interviews you from your documents, a benchmarked engine computes the return, Claude reviews it with you, and you get the official IRS PDFs filled in, ready to print, sign and mail. Years that can't be filed yet get an estimate. Not tax advice.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "Chain of Agents, Inc.",
         "url": "https://agentman.ai"
@@ -28,6 +28,7 @@
         "form-1040",
         "irs",
         "tax-year-2025",
+        "tax-year-2026",
         "free",
         "open-source"
       ],
